@@ -42,7 +42,7 @@ Input:
 //             dp[j] = std::min(dp[j], 1+ dp[j - coins[i]]);
 //         }
 //     }
-//     return (dp[target] == INF) ? -1 : dp[target];
+//     return (dp[target] >= INF) ? -1 : dp[target];
 // }
 
 // int main() {
@@ -55,26 +55,33 @@ Input:
 //     std::cout<<MinimizingCoins(coins, n, x);
 // }
 
+
 import java.util.*;
 
+
 public class MinimizingCoins {
-    static final int MOD = 1000000007;
-    public static void main(String [] args) {
-        int n = sc.nextInt();
-        int sum = sc.nextInt();
-        int coins[] = new int[n];
-        for(int i = 0; i < n; i++) {
-            coins[i] = sc.nextInt();
-        }
-
-        int dp[] = new int[sum+1];
-        dp[0] = 1;
-
-        for(int i = 0; i < n; i++) {
-            for(int s = sum; s >= coins[i]; s--) {
-                dp[s] = Math.min(dp[s], dp[s - coins[i]] );
-            }
-        }
-        System.out.println(dp[sum]);
+  static Scanner sc = new Scanner(System.in);
+  
+  public static void main(String[] args) {
+    int n = sc.nextInt();
+    int sum = sc.nextInt();
+    int[] coins = new int[n];
+    for(int i = 0; i < n; i++) {
+      coins[i] = sc.nextInt();
     }
+    
+    int[] dp = new int[sum+1];
+    int INF = 1_000_009;
+    Arrays.fill(dp, INF);
+    dp[0]= 0;
+    for(int i = 0; i < n; i++) {
+      for(int s = coins[i]; s <= sum; s++) {
+        dp[s] = Math.min(dp[s] , 1 + dp[s-coins[i]]);
+      }
+    }
+    int ans = (dp[sum] >= INF) ? -1 : dp[sum];
+    System.out.println(ans);
+    
+    
+  }
 }
